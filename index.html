@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding Pass Generator</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <h1>Boarding Pass Generator</h1>
+    <div class="container">
+        <!-- DASHBOARD -->
+        <div class="dashboard">
+            <div class="form-group">
+                <label>Upload Airline Logo</label>
+                <input type="file" id="logoUpload" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Passenger Name</label>
+                <input type="text" id="name" value="ISLAM/MALADI LINE">
+            </div>
+            <div class="form-group">
+                <label>Flight Number</label>
+                <input type="text" id="flight" value="BS123">
+            </div>
+            <div class="form-group">
+                <label>From (Code)</label>
+                <input type="text" id="from" value="DAC">
+            </div>
+            <div class="form-group">
+                <label>To (Code)</label>
+                <input type="text" id="to" value="DXB">
+            </div>
+            <div class="form-group">
+                <label>From (City)</label>
+                <input type="text" id="fromCity" value="DHAKA">
+            </div>
+            <div class="form-group">
+                <label>To (City)</label>
+                <input type="text" id="toCity" value="DUBAI">
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="text" id="date" value="11NOV">
+            </div>
+            <div class="form-group">
+                <label>Time</label>
+                <input type="text" id="time" value="2300Z">
+            </div>
+            <div class="form-group">
+                <label>Gate/Boarding</label>
+                <input type="text" id="gate" value="11A">
+            </div>
+            <div class="form-group">
+                <label>Seat</label>
+                <input type="text" id="seat" value="28A">
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <input type="text" id="class" value="ECONOMY">
+            </div>
+            <div class="form-group">
+                <label>PNR</label>
+                <input type="text" id="pnr" value="08SPLAT">
+            </div>
+            <div class="form-group">
+                <label>Baggage</label>
+                <input type="text" id="baggage" value="1/28KG">
+            </div>
+            <div class="form-group">
+                <label>Seq</label>
+                <input type="text" id="seq" value="86">
+            </div>
+            <div class="form-group">
+                <label>TKNO</label>
+                <input type="text" id="tkno" value="1792407883682/1">
+            </div>
+            <div class="form-group">
+                <label>Gate Close Time</label>
+                <input type="text" id="closeTime" value="22:05 PM">
+            </div>
+            <button class="btn-print" onclick="window.print()">Print Boarding Pass</button>
+        </div>
+        
+        <!-- TICKET -->
+        <div class="ticket-container">
+            <div class="boarding-pass">
+                <div class="perforation"></div>
+                
+                <!-- LEFT SIDE -->
+                <div class="left-side">
+                    <!-- HEADER WITH LOGO -->
+                    <div class="header">
+                        <div class="logo-container">
+                            <img class="logo" id="airlineLogo" src="" alt="Airline Logo">
+                        </div>
+                        <div class="route-info">
+                            <div class="route-codes" id="routeCodes">DAC DXB</div>
+                            <div class="route-details"><span id="fromCityText">DHAKA</span>/1 <span id="toCityText">DUBAI</span>/A</div>
+                        </div>
+                    </div>
+                    
+                    <!-- MAIN CONTENT -->
+                    <div class="content-grid">
+                        <!-- Column 1 -->
+                        <div class="grid-item">
+                            <div class="label">PASSENGER</div>
+                            <div class="value large" id="passengerName">ISLAM/MALADI LINE</div>
+                        </div>
+                        <div class="grid-item">               
+							<div class="label"></div>
+                            <div class="value" id="seatNumber"></div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="label">GATE BOARDING</div>
+                            <div class="value" id="gateInfo">11A</div>
+                        </div>
+                        <div class="grid-item">
+							<div class="label">FLIGHT</div>
+                            <div class="value" id="flightNumber">BS123</div>
+                        </div>
+                        
+                        <!-- Column 2 -->
+                        <div class="grid-item">
+
+							<div class="label">DATE</div>
+                            <div class="value" id="flightDate">11NOV</div>
+                        </div>
+                        
+                        <!-- Column 3 -->
+                        <div class="grid-item">
+                            <div class="label">TIME</div>
+                            <div class="value" id="flightTime">2300Z</div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="label">SEQ PCS/WT</div>
+                            <div class="value" id="baggageInfo">1/28KG 86</div>
+                        </div>
+                        <!-- PCS/WT SEQ below TIME -->
+                        <div class="grid-item">
+							<div class="label">CLASS</div>
+                            <div class="value" id="flightClass">ECONOMY</div>
+
+                        </div>
+                    </div>
+                    
+                    <!-- FOOTER WITH BARCODE ON RIGHT -->
+                    <div class="footer">
+                        <div class="footer-left">
+                            <div class="warning">BOARDING GATE WILL BE CLOSED AT <span id="closeInfo">22:05 PM</span></div>
+                        </div>
+                        <div class="footer-right">
+                            <img class="footer-barcode" id="mainBarcode" src="" alt="Barcode">
+                            <!-- TKNO below barcode -->
+                            <div class="footer-info">
+                                <div>TKNO <span id="barcodeTkno">1792407883682/1</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RIGHT SIDE - STUB -->
+                <div class="stub-side">
+                    <!-- PNR ABOVE BARCODE -->
+                    <div class="stub-pnr">PNR <span id="stubPnr">08SPLAT</span></div>
+                    
+                    <!-- BARCODE -->
+                    <div class="stub-barcode-area">
+                        <img class="stub-barcode" id="stubBarcode" src="" alt="Barcode">
+                    </div>
+                    
+                    <!-- TKNO BELOW BARCODE -->
+                    <div class="stub-tkno">TKNO <span id="stubTkno">1792407883682/1</span></div>
+                    
+                    <!-- STUB CONTENT - RIGHT SIDE INFO -->
+                    <div class="stub-content">
+                        <div class="stub-row">
+                            <span class="stub-label">PASSENGER</span>
+                            <span class="stub-value stubPassenger">ISLAM/MALADI LINE</span>
+                        </div>
+                        <div class="stub-row">
+                            <span class="stub-label">FLIGHT</span>
+                            <span class="stub-value stubFlight">BS123</span>
+                        </div>
+                        <div class="stub-row">
+                            <span class="stub-label">DATE</span>
+                            <span class="stub-value stubDate">11NOV</span>
+                        </div>
+                        <div class="stub-row">
+                            <span class="stub-label">TIME</span>
+                            <span class="stub-value stubTime">2300Z</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default airline logo (US-Bangla Airlines)
+        const DEFAULT_LOGO = "https://upload.wikimedia.org/wikipedia/en/thumb/5/5d/US-Bangla_Airlines_logo.svg/800px-US-Bangla_Airlines_logo.svg.png";
+        
+        // Initialize
+        function init() {
+            // Set default logo
+            document.getElementById('airlineLogo').src = DEFAULT_LOGO;
+            
+            // Setup logo upload
+            setupLogoUpload();
+            
+            // Add event listeners to all inputs
+            document.querySelectorAll('.dashboard input').forEach(input => {
+                if (input.id !== 'logoUpload') {
+                    input.addEventListener('input', updateTicket);
+                }
+            });
+            
+            // Initial update
+            updateTicket();
+        }
+        
+        // Setup logo upload functionality
+        function setupLogoUpload() {
+            const logoUpload = document.getElementById('logoUpload');
+            const airlineLogo = document.getElementById('airlineLogo');
+            
+            logoUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        airlineLogo.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Generate barcode URL
+        function generateBarcode() {
+            const name = document.getElementById('name').value.toUpperCase();
+            const flight = document.getElementById('flight').value.toUpperCase();
+            const from = document.getElementById('from').value.toUpperCase();
+            const to = document.getElementById('to').value.toUpperCase();
+            const seat = document.getElementById('seat').value.toUpperCase();
+            const seq = document.getElementById('seq').value;
+            const tkno = document.getElementById('tkno').value;
+            
+            const barcodeData = `M1${name} ${flight} ${from}${to} ${seat}${seq} ${tkno}`;
+            const encodedData = encodeURIComponent(barcodeData);
+            return `https://barcode.tec-it.com/barcode.ashx?data=${encodedData}&code=PDF417&unit=px&dpi=96&imagetype=PNG&rotation=0&color=000000&bgcolor=FFFFFF&qunit=mm&qvalue=0.4&quiet=1&hidehrt=1`;
+        }
+        
+        // Update all ticket fields
+        function updateTicket() {
+            // Get values
+            const name = document.getElementById('name').value.toUpperCase() || "ISLAM/MALADI LINE";
+            const flight = document.getElementById('flight').value.toUpperCase() || "BS123";
+            const from = document.getElementById('from').value.toUpperCase() || "DAC";
+            const to = document.getElementById('to').value.toUpperCase() || "DXB";
+            const fromCity = document.getElementById('fromCity').value.toUpperCase() || "DHAKA";
+            const toCity = document.getElementById('toCity').value.toUpperCase() || "DUBAI";
+            const date = document.getElementById('date').value.toUpperCase() || "11NOV";
+            const time = document.getElementById('time').value.toUpperCase() || "2300Z";
+            const gate = document.getElementById('gate').value.toUpperCase() || "11A";
+            const seat = document.getElementById('seat').value.toUpperCase() || "28A";
+            const cls = document.getElementById('class').value.toUpperCase() || "ECONOMY";
+            const pnr = document.getElementById('pnr').value.toUpperCase() || "08SPLAT";
+            const baggage = document.getElementById('baggage').value.toUpperCase() || "1/28KG";
+            const seq = document.getElementById('seq').value || "86";
+            const tkno = document.getElementById('tkno').value || "1792407883682/1";
+            const closeTime = document.getElementById('closeTime').value.toUpperCase() || "22:05 PM";
+            
+            // Update left side header
+            document.getElementById('routeCodes').textContent = `${from} ${to}`;
+            document.getElementById('fromCityText').textContent = fromCity;
+            document.getElementById('toCityText').textContent = toCity;
+            
+            // Update left side content
+            document.getElementById('passengerName').textContent = name;
+            document.getElementById('flightNumber').textContent = flight;
+            document.getElementById('flightDate').textContent = date;
+            document.getElementById('seatNumber').textContent = seat;
+            document.getElementById('gateInfo').textContent = gate;
+            document.getElementById('flightTime').textContent = time;
+            document.getElementById('flightClass').textContent = cls;
+            document.getElementById('baggageInfo').textContent = `${baggage} ${seq}`;
+            
+            // Update footer section
+            document.getElementById('closeInfo').textContent = closeTime;
+            document.getElementById('barcodeTkno').textContent = tkno;
+            
+            // Update stub side
+            document.getElementById('stubPnr').textContent = pnr;
+            document.getElementById('stubTkno').textContent = tkno;
+            document.querySelector('.stubPassenger').textContent = name;
+            document.querySelector('.stubFlight').textContent = flight;
+            document.querySelector('.stubDate').textContent = date;
+            document.querySelector('.stubTime').textContent = time;
+            
+            // Generate and update barcodes
+            const barcodeUrl = generateBarcode();
+            document.getElementById('mainBarcode').src = barcodeUrl;
+            document.getElementById('stubBarcode').src = barcodeUrl;
+        }
+        
+        // Load on window load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
